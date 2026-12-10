@@ -273,7 +273,11 @@ def ci_heading(theta_a, var_a, theta_b, var_b):
     sai bằng nhau chọn trọng số 1/2. Nội suy góc theo cung ngắn qua ±π.
     """
     # BEGIN BONUS
-    d=wrap(theta_b-theta_a); wa=var_b/(var_a+var_b); wb=1-wa; return float(wrap(theta_a+wb*d)),float(1/(1/var_a+1/var_b))
+    # Với heading vô hướng, CI chọn nguồn có phương sai nhỏ nhất; nếu bằng nhau
+    # dùng trọng số 1/2 và giữ nguyên phương sai (không giả định độc lập).
+    if var_a <= var_b: return float(wrap(theta_a)),float(var_a)
+    if var_b < var_a: return float(wrap(theta_b)),float(var_b)
+    d=wrap(theta_b-theta_a); return float(wrap(theta_a+.5*d)),float(var_a)
     # END BONUS
 
 
@@ -298,10 +302,12 @@ def cusum_delay(slopes, seed=0):
     # BEGIN BONUS
     rng=np.random.default_rng(seed); slopes=np.asarray(slopes,float); delays=[]; n=1200; noise=rng.normal(size=n); t=np.arange(n)/10
     for slope in slopes:
-        s=noise.copy(); s[t>=10]+=slope*(t[t>=10]-10); g=0.; hit=None
+        # Residual nền xấp xỉ 1; drift tăng tuyến tính sau 10 s. Cùng nhiễu
+        # được dùng cho mọi slope để phép so sánh có cùng realization.
+        s=1.0+0.2*noise+np.maximum(0.,t-10.)*slope; g=0.; hit=None
         for i,v in enumerate(s):
-            g=max(0.,g+abs(v)-.5)
-            if g>4.5:hit=t[i];break
+            g=max(0.,g+v-1.5)
+            if t[i]>=10. and g>4.5:hit=t[i];break
         delays.append(float('inf') if hit is None else max(0.,hit-10))
     return dict(slopes=slopes,delay=np.asarray(delays))
     # END BONUS
