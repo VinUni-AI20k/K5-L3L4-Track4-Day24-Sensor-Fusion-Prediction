@@ -15,7 +15,7 @@ True,0.03524771506400981,False,True,"{""fault"": ""lidar_jump"", ""onset"": 25.0
 True,0.03524771506400981,False,True,"{""fault"": ""lidar_jump"", ""onset"": 25.03524771506401}",0.0,5.0,0.03524771506400981,window,10964289116452395132,tuning
 True,0.03524771506400981,False,True,"{""fault"": ""lidar_jump"", ""onset"": 25.03524771506401}",0.0,4.0,0.03524771506400981,cusum,10964289116452395132,tuning
 True,0.03524771506400981,False,True,"{""fault"": ""lidar_jump"", ""onset"": 25.03524771506401}",0.0,5.0,0.03524771506400981,cusum,10964289116452395132,tuning
-,,,,"{""fault"": ""none"", ""onset"": null}",,4.0,,window,11884049575813435750,eval
-,,,,"{""fault"": ""lidar_jump"", ""onset"": 21.75410652726827}",,4.0,,window,4232211000983130353,eval
-,,,,"{""fault"": ""none"", ""onset"": null}",,4.0,,window,12698913831259665063,eval
-,,,,"{""fault"": ""none"", ""onset"": null}",,4.0,,window,3033390524325843413,eval
+False,37.839166905649265,True,False,"{""fault"": ""none"", ""onset"": null}",0.0,4.0,67.83916690564926,window,11884049575813435750,eval
+True,0.056877062276491586,False,True,"{""fault"": ""lidar_jump"", ""onset"": 21.75410652726827}",0.0,4.0,0.056877062276491586,window,4232211000983130353,eval
+False,36.67120351776034,True,False,"{""fault"": ""none"", ""onset"": null}",0.0,4.0,66.67120351776035,window,12698913831259665063,eval
+False,29.888489531892635,True,False,"{""fault"": ""none"", ""onset"": null}",0.0,4.0,59.88848953189263,window,3033390524325843413,eval
